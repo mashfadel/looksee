@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looksee: find any image on your Mac by describing it</title>
+<meta name="description" content="A free Mac app that finds your screenshots and photos by what is in them. It runs entirely on your Mac.">
+<meta property="og:title" content="Looksee">
+<meta property="og:description" content="Find any image on your Mac by describing it.">
+<meta property="og:image" content="https://mashfadel.github.io/looksee/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="wall" viewBox="202 222 620 580" preserveAspectRatio="none" aria-hidden="true">
+  <rect x="202" y="222" width="366" height="272"/><rect x="604" y="222" width="218" height="272"/>
+  <rect x="202" y="530" width="218" height="272"/><rect class="lit" x="456" y="530" width="366" height="272"/>
+</svg>
+
+<header>
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="36" height="36">Looksee</a>
+  <a class="source" id="source" href="https://github.com/mashfadel/looksee"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
+</header>
+
+<main>
+  <h1>Find any image on your Mac by describing it</h1>
+  <p class="lead">Looksee searches your screenshots and photos by what is in them, so file names stop mattering.</p>
+
+  <div class="stage">
+    <div class="composer" id="composer" role="img" aria-label="Looksee searching for a video call, red sneakers, a wifi password and a cat on a sofa, and finding each one.">
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <span class="typed" id="typed"></span><span class="caret"></span><span class="hint">Describe an image</span>
+      </div>
+      <div class="body" id="body"><div>
+        <p class="status" id="status"></p>
+        <div class="images" id="images"></div>
+        <div class="file" id="file"><span><b id="name"></b><span id="date"></span></span><i>Copy</i><i>Copy Text</i></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="get">
+    <a class="download" href="https://github.com/mashfadel/looksee/releases/latest/download/Looksee.dmg">Download for Mac</a>
+    <button class="pause" id="pause" type="button">Pause animation</button>
+  </div>
+  <p class="terms">Free, with no account. Your images never leave your Mac. Needs macOS 27 and Apple silicon.</p>
+</main>
+<script src="images.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

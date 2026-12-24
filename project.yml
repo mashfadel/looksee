@@ -1,0 +1,37 @@
+name: Looksee
+options:
+  deploymentTarget: { macOS: "27.0" }
+  createIntermediateGroups: true
+packages:
+  LookseeCore: { path: Core }
+targets:
+  Looksee:
+    type: application
+    platform: macOS
+    sources: [App/Sources, App/Resources]
+    dependencies: [{ package: LookseeCore }]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Looksee
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.productivity
+        LSUIElement: true
+        LSMinimumSystemVersion: "27.0"
+        NSDesktopFolderUsageDescription: Looksee reads the images on your Desktop so you can search them. They stay on this Mac.
+        NSDocumentsFolderUsageDescription: Looksee reads the images in Documents so you can search them. They stay on this Mac.
+        NSDownloadsFolderUsageDescription: Looksee reads the images in Downloads so you can search them. They stay on this Mac.
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: app.looksee.mac
+      SWIFT_VERSION: "6.0"
+      SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+      SWIFT_APPROACHABLE_CONCURRENCY: YES
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      CODE_SIGN_STYLE: Manual
+      # Signed for this Mac only, so anyone can build it. install.sh and Tools/release.sh sign it again with a certificate.
+      CODE_SIGN_IDENTITY: "-"
+      ARCHS: arm64
+      COREML_CODEGEN_LANGUAGE: None
+      ENABLE_HARDENED_RUNTIME: YES
+      ENABLE_USER_SCRIPT_SANDBOXING: YES
