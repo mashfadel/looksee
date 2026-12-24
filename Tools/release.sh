@@ -7,9 +7,18 @@ set -eu
 cd "$(dirname "$0")/.."
 app=build/Build/Products/Release/Looksee.app
 
+# Apple's timestamp server sometimes doesn't answer, so try a few times.
+sign() {
+  for try in 1 2 3 4 5; do
+    codesign --force --timestamp --sign "Developer ID Application" "$@" && return
+    sleep 5
+  done
+  return 1
+}
+
 xcodebuild -project Looksee.xcodeproj -scheme Looksee -configuration Release -derivedDataPath build \
   clean build > build/release.log 2>&1 || { grep error: build/release.log; exit 1; }
-codesign --force --options runtime --timestamp --sign "Developer ID Application" "$app"
+sign --options runtime "$app"
 codesign --verify --deep --strict "$app"
 
 stage=$(mktemp -d)
@@ -18,7 +27,7 @@ ln -s /Applications "$stage/Applications"
 rm -f build/Looksee.dmg
 hdiutil create -quiet -volname Looksee -srcfolder "$stage" -format ULFO build/Looksee.dmg
 rm -r "$stage"
-codesign --sign "Developer ID Application" --timestamp build/Looksee.dmg
+sign build/Looksee.dmg
 
 if xcrun notarytool history --keychain-profile looksee > /dev/null 2>&1; then
   xcrun notarytool submit build/Looksee.dmg --keychain-profile looksee --wait

@@ -29,9 +29,7 @@ You need a Mac with Apple silicon and macOS 27 or later. There are three ways to
 2. Open Looksee from Applications.
 3. Choose whether to search all your images or just screenshots. macOS asks about each folder once.
 
-<!-- first-open -->
-**If macOS says it can't check Looksee:** press Done, open System Settings > Privacy & Security, scroll down and press Open Anyway. This happens once. The app is signed, but Apple hasn't reviewed this version yet. If you would rather not do that, build it yourself as below.
-<!-- /first-open -->
+Apple has scanned the download for malware, so it opens like any other app. macOS asks once if you are sure, as it does for anything from the internet.
 
 ### 2. Build it from the source
 
@@ -139,6 +137,8 @@ Without Apple Intelligence you can still search. You only miss the descriptions 
 **It didn't find an image I know I have.** Check that its folder is turned on in Settings. Then describe what you would see in it, such as "blue chart with a line going up", or a few words that were in it.
 
 **Which files does it search?** Any image format macOS can open, such as PNG, JPEG, HEIC, WebP and GIF. Icons, SVGs and files under 6 KB are left out.
+
+**Do I have to download an AI model?** No. The picture model is inside the app and in this repository, so both ways of installing include it. Looksee never downloads anything.
 
 **How big is it?** About 85 MB, almost all of it the picture model.
 
