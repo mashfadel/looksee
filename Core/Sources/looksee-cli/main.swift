@@ -72,6 +72,7 @@ case "surprise":
     await index.add(try await store.all())
     for text in arguments.dropFirst(2) {
         let sorted = await index.surprises(for: try await looker!.imagine(text)).sorted(by: >)
+        guard !sorted.isEmpty else { print("\(text): no images yet"); continue }
         let middle = sorted[sorted.count / 2], spread = sorted[sorted.count / 6] - middle
         func at(_ index: Int) -> String { String(format: "%.1f", sorted[min(index, sorted.count - 1)]) }
         print(text.padding(toLength: 26, withPad: " ", startingAt: 0), "top", at(0), "10th", at(9), "100th", at(99), "1000th", at(999),
